@@ -4,6 +4,14 @@ Wpis przy każdej zmianie kodu produkcyjnego (bramka pre-commit). Najnowsze na g
 i wersja. Pisane dla czytelnika, który nie widział kodu: co zmieniło się w **zachowaniu** i dlaczego.
 Kategorie: Dodano / Zmieniono / Naprawiono / Usunięto. Każdy punkt z ticketem.
 
+## mqtt-panel 0.2.0 — 2026-12-14
+
+### Dodano
+- Symulator urządzenia LED `sim_device/` (`python -m sim_device`) w architekturze warstw (`ports`, `domain`, `adapters`, `api`) czytający tematy, ładunki, QoS, `retain` i Last Will z `contracts/topics.json` (`D-05`, `D-07`), wraz z `sim_device/requirements.txt` (`paho-mqtt==2.2.0`), dokumentacją `sim_device/README.md` oraz zestawem 38 testów `pr-safe` na atrapie klienta MQTT bez `paho-mqtt` (`sim_device/tests/`). (MQP-003)
+
+### Zmieniono
+- Bramka testów `scripts/hooks/gates.conf` (`TEST@@symulator` dla `contracts/` i `sim_device/`), `Makefile` (nowy cel `test-sim` włączony do `test-pr-safe`) oraz opis konsumentów kontraktu w `contracts/README.md`. (MQP-003)
+
 ## mqtt-panel 0.1.0 — 2026-12-14
 
 ### Dodano

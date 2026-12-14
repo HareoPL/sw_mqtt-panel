@@ -10,7 +10,7 @@ Zasada rozstrzygająca: czyta go bramka, test albo build → `contracts/`; czyta
 
 | Plik | Co opisuje | Kto czyta (test) |
 |---|---|---|
-| `topics.json` | tematy, ładunki, QoS, `retain`, Last Will i ograniczenia dowolnej publikacji między panelem, symulatorem urządzenia i przyszłym firmware (D-05) | `tests/contract/test_topics_contract.py` — walidacja schematu i spójności kontraktu; testy parzystości z kodem panelu i symulatora dojdą w `MQP-003` i `MQP-004` |
+| `topics.json` | tematy, ładunki, QoS, `retain`, Last Will i ograniczenia dowolnej publikacji między panelem, symulatorem urządzenia i przyszłym firmware (D-05) | `tests/contract/test_topics_contract.py` — walidacja schematu i spójności kontraktu; `sim_device/tests/test_contract_file.py` — parzystość symulatora urządzenia; testy parzystości z kodem panelu dojdą w `MQP-004` |
 
 Każdy kontrakt ma schemat (`<nazwa>.schema.json`), pola `version` i `updated` oraz sekcję `deviations`
 (wpis = znany rozjazd z ticketem `MQP-NNN`). Zmiana niekompatybilna podnosi wersję główną.
