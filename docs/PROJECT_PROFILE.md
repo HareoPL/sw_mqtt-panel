@@ -2,8 +2,8 @@
 
 Wypełnione przez Planistę z wywiadu 3 warstw z Właścicielem (2026-12-14). Źródła: `właściciel` (odpowiedź w wywiadzie),
 `propozycja Planisty (zatwierdzona)` (propozycja przyjęta przez Właściciela słowem „zgoda”), `kanon SB`
-(reguła Second Brain), `server-infra` (decyzja w repozytorium serwera). Do akceptacji planu profil żyje w
-`secound-brain/work/mqtt-panel/`; `scripts/create_project.py` przenosi go do `docs/PROJECT_PROFILE.md`.
+(reguła Second Brain), `server-infra` (decyzja w repozytorium serwera). Profil zatwierdził Właściciel 2026-12-14 („zatwierdzam”); `scripts/create_project.py` przeniósł go z
+`secound-brain/work/mqtt-panel/`.
 
 ---
 
@@ -83,11 +83,11 @@ Nowe repozytorium z generatora: gałąź `main`, scalanie przez rebase (domyśln
 
 | Pole | Wybór |
 |---|---|
-| ⛔ Integracja wyłącznie przez PR (`BLOCK_DIRECT_PUSH`) | **nie** (`BLOCK_DIRECT_PUSH=0`, jeden opiekun, odbiór w AgentPulse jak w `server-infra`) — D-01 |
+| ⛔ Integracja wyłącznie przez PR (`BLOCK_DIRECT_PUSH`) | **nie** (`BLOCK_DIRECT_PUSH=0`, jeden opiekun, odbiór w AgentPulse jak w `server-infra`) — D-02 |
 | ⛔ Operacje git wykonywane przez AI | **A** — AI commituje lokalnie; push na GitHub robi Właściciel |
 | Stopki narzędzi w commitach | **zakazane** (`NO_TOOL_TRAILERS=1`) |
 | Stopka `Refs: KLUCZ-NNN` | **wymagana** (`REQUIRE_REFS=1`) |
-| ⛔ Cztery nawyki seniora | `REQUIRE_ORACLE=1`, `REQUIRE_BASE=1`, `FENCE_REQUIRED=1`; `BENCH_PATHS` puste do czasu firmware w tym repozytorium — D-02 |
+| ⛔ Cztery nawyki seniora | `REQUIRE_ORACLE=1`, `REQUIRE_BASE=1`, `FENCE_REQUIRED=1`; `BENCH_PATHS` domyślne i nieużywane do czasu firmware w tym repozytorium — D-01, D-02 |
 | Wersja w artefakcie = tag | `mqtt-panel` → `VERSION` (tag `vX.Y.Z`) |
 | ⛔ Środowiska i urządzenia, których AI nie może dotykać | żywy serwer i jego Mosquitto (`server-infra`), prawdziwe urządzenia IoT, router, profile WireGuard |
 | Tryby `live-*` dla AI | `live-local` dozwolony w jednorazowym kontenerze lub na stanowisku po zgodzie; `live-host` wyłącznie Właściciel |
@@ -107,12 +107,4 @@ Nowe repozytorium z generatora: gałąź `main`, scalanie przez rebase (domyśln
 
 ## I. Rejestr decyzji właściciela
 
-| ID | Pytanie | Decyzja | Data |
-|---|---|---|---|
-| D-01 | Integracja przez PR czy bezpośredni push? | Bezpośrednio na `main` po odbiorze w AgentPulse (`BLOCK_DIRECT_PUSH=0`), wariant A; jeden opiekun, jak w `server-infra` | 2026-12-14 |
-| D-02 | Nawyki seniora i płoty | `REQUIRE_ORACLE=1`, `REQUIRE_BASE=1`, `REQUIRE_REFS=1`, `FENCE_REQUIRED=1`; `BENCH_PATHS` puste do czasu firmware | 2026-12-14 |
-| D-03 | Stos technologiczny | Python 3.12 + FastAPI + `paho-mqtt` 2.x; aktualizacje na stronie przez Server-Sent Events; strona w czystym HTML/CSS/JS bez frameworka i bez kroku budowania; przeglądarka nigdy nie łączy się z brokerem (hasła MQTT tylko w backendzie), broker bez listenera WebSocket | 2026-12-14 |
-| D-04 | Przenośność i wystawienie na serwerze | Repozytorium bez specyfiki serwera (`server-infra` D-02): `docker compose --profile dev up` na dowolnym komputerze uruchamia panel, symulator i broker deweloperski; konfiguracja wyłącznie przez zmienne środowiskowe (`env.example` bez prawdziwych wartości); na serwerze nakładka `server-infra/apps/mqtt-panel/` (`INF-012`) wyłącza broker deweloperski i łączy aplikację z Mosquitto z `server-infra` | 2026-12-14 |
-| D-05 | Kontrakt tematów MQTT | `contracts/topics.json` (+ `topics.schema.json`) jest jedynym źródłem tematów, ładunków, QoS, `retain` i ograniczeń dowolnej publikacji dla panelu, symulatora i przyszłego firmware; parzystość sprawdzają testy kontraktowe obu komponentów | 2026-12-14 |
-| D-06 | Bezpieczeństwo pierwszej wersji (wyjątek od „transport szyfrowany, komendy z uwierzytelnieniem”) | v1 bez logowania do panelu i bez TLS do brokera: panel dostępny wyłącznie przez VPN (profil `admin`, `https://panel.home.arpa` z TLS centralnego Caddy), ruch MQTT tylko w sieci `mqtt_net` / tunelu WireGuard. Termin wyjątku: przed sterowaniem prawdziwym urządzeniem wykonawczym albo wystawieniem panelu poza VPN — wtedy logowanie (osobny ticket) | 2026-12-14 |
-| D-07 | Symulator urządzenia | Osobna usługa `sim-device` w tym samym repozytorium i `docker-compose.yml`, realizuje ten sam kontrakt co przyszłe urządzenie embedded (odbiera `led/set`, loguje, publikuje `led/state`, obecność przez Last Will) | 2026-12-14 |
+Decyzje D-01…D-07 z wywiadu 3 warstw (2026-12-14) prowadzi `docs/decisions.md` (D-01 z generatora: płoty i nawyki seniora; D-02 integracja i git; D-03 stos; D-04 przenośność i wystawienie na serwerze; D-05 kontrakt tematów; D-06 wyjątek bezpieczeństwa v1 z terminem; D-07 symulator urządzenia).
