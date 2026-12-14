@@ -16,7 +16,7 @@ Wypełnione przez Planistę z wywiadu 3 warstw z Właścicielem (2026-12-14). Ź
 | ⛔ Właściciel decyzji | Właściciel (jedyny opiekun) | właściciel |
 | Zespół (osoby, role) | Właściciel (odbiór, test na żywo); Planista (Second Brain); agenci wykonawczy AgentPulse wg płotów (`python-backend-developer`, `ui-developer`, `devops-docker-engineer`, `qa-hil-engineer`) | kanon SB |
 | ⛔ Repozytoria `[repo]` | Jedno repozytorium `mqtt-panel` (produkt jednorepozytoriowy, SB D-12). Poza zakresem: `server-infra` — wystawienie aplikacji na serwerze robi tam ticket `INF-012` (nakładka `apps/mqtt-panel/`, `panel.home.arpa`, konta MQTT i ACL) | właściciel, server-infra |
-| ⛔ Remote i gospodarz `[repo]` | `origin` → prywatne repozytorium GitHub `HareoPL/mqtt-panel`; lokalna Gitea opcjonalnie później | właściciel |
+| ⛔ Remote i gospodarz `[repo]` | `origin` → prywatne repozytorium GitHub `HareoPL/sw_mqtt-panel`; lokalna Gitea opcjonalnie później | właściciel |
 | Tracker zadań | `docs/plans/backlog.md` + płoty `docs/tasks/MQP-NNN.md`; plan w `secound-brain/01_Projects/mqtt-panel/` (`ROADMAP.md`, `product.json`) | kanon SB |
 | Język dokumentacji i komentarzy | polski; identyfikatory, tematy MQTT i nazwy pól w oryginale (angielskie) | kanon SB |
 
