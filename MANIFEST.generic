@@ -1,0 +1,51 @@
+# Pliki GENERYCZNE standardu — przy aktualizacji (scripts/hooks/update-standard.sh) nadpisywane w projekcie
+# wprost z otagowanej wersji repo standardu. Ścieżki względem starter-kit/ i względem korzenia projektu (te same).
+# Wszystko, czego tu nie ma (gates.conf, CLAUDE.md, .claude/rules/*, skrypty pomocnicze projektu, docker/test.Dockerfile,
+# Makefile, dokumenty), jest PROJEKTOWE: skrypt pokazuje diff szablonu między wersjami, człowiek/AI przenosi świadomie.
+scripts/hooks/pre-commit
+scripts/hooks/commit-msg
+scripts/hooks/pre-push
+scripts/hooks/install.sh
+scripts/hooks/selftest.sh
+scripts/hooks/check-range.sh
+scripts/hooks/update-standard.sh
+scripts/hooks/import-skill.sh
+scripts/hooks/check-pr-body.sh
+# Narzędzie metryk jakości kodu (norma 02_Areas/Code_Quality/ Second Brain): punkt wejścia i pakiet quality/.
+scripts/hooks/check_quality.py
+scripts/hooks/quality/__init__.py
+scripts/hooks/quality/analyze.py
+scripts/hooks/quality/baseline.py
+scripts/hooks/quality/cli.py
+scripts/hooks/quality/clike_lexer.py
+scripts/hooks/quality/clike_metrics.py
+scripts/hooks/quality/evaluate.py
+scripts/hooks/quality/gitsource.py
+scripts/hooks/quality/js_defs.py
+scripts/hooks/quality/model.py
+scripts/hooks/quality/policy.py
+scripts/hooks/quality/py_metrics.py
+scripts/hooks/quality/report.py
+scripts/hooks/quality/runner.py
+scripts/hooks/quality/scope.py
+scripts/hooks/quality/shell_lexer.py
+scripts/hooks/quality/shell_metrics.py
+scripts/hooks/quality/tokens.py
+scripts/hooks/quality/units.py
+# Walidator paczek Agent Skills (1.9.2): punkt wejścia i pakiet skill_validator/ (import-skill.sh, selftest.sh).
+scripts/hooks/validate_skill.py
+scripts/hooks/skill_validator/__init__.py
+scripts/hooks/skill_validator/cli.py
+scripts/hooks/skill_validator/content_checks.py
+scripts/hooks/skill_validator/frontmatter.py
+scripts/hooks/skill_validator/link_checks.py
+scripts/hooks/skill_validator/model.py
+scripts/hooks/skill_validator/package.py
+scripts/hooks/skill_validator/script_checks.py
+scripts/hooks/skill_validator/spec_checks.py
+scripts/hooks/skill_validator/ssot.py
+scripts/git/inventory.sh
+scripts/git/archive-branches.sh
+docker/selftest.Dockerfile
+# docker/run-tests.sh i .ps1 NIE są generyczne: zawierają {{PROJEKT}} (nazwa obrazu) i projekty je dostosowują
+# (lekcja z pierwszego użycia update-standard.sh w projekcie — podgląd proponował nadpisanie szablonem).
