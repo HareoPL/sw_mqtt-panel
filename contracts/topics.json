@@ -1,0 +1,85 @@
+{
+  "$schema": "./topics.schema.json",
+  "name": "topics",
+  "description": "Tematy i ładunki MQTT między panelem, symulatorem urządzenia i przyszłym firmware (D-05), gdzie identyfikator urządzenia jest nazwą konta MQTT dla ACL iot/<konto>/# serwera (server-infra INF-011).",
+  "version": "1.0.0",
+  "updated": "2026-12-14",
+  "namespace": "iot",
+  "device_id_pattern": "^[a-z0-9][a-z0-9-]{0,31}$",
+  "topics": [
+    {
+      "id": "led_set",
+      "pattern": "iot/{device_id}/led/set",
+      "producer": "panel",
+      "consumers": [
+        "device"
+      ],
+      "payload": {
+        "type": "enum",
+        "values": [
+          "ON",
+          "OFF"
+        ],
+        "encoding": "utf-8"
+      },
+      "qos": 1,
+      "retain": false,
+      "description": "Polecenie zmiany stanu diody."
+    },
+    {
+      "id": "led_state",
+      "pattern": "iot/{device_id}/led/state",
+      "producer": "device",
+      "consumers": [
+        "panel"
+      ],
+      "payload": {
+        "type": "enum",
+        "values": [
+          "ON",
+          "OFF"
+        ],
+        "encoding": "utf-8"
+      },
+      "qos": 1,
+      "retain": true,
+      "description": "Potwierdzony stan diody po wykonaniu polecenia i przy starcie urządzenia."
+    },
+    {
+      "id": "status",
+      "pattern": "iot/{device_id}/status",
+      "producer": "device",
+      "consumers": [
+        "panel"
+      ],
+      "payload": {
+        "type": "enum",
+        "values": [
+          "online",
+          "offline"
+        ],
+        "encoding": "utf-8"
+      },
+      "qos": 1,
+      "retain": true,
+      "last_will": "offline",
+      "description": "Obecność urządzenia: online po połączeniu, offline z Last Will przy zerwaniu."
+    }
+  ],
+  "panel_subscription": "iot/#",
+  "free_publish": {
+    "topic_prefix": "iot/",
+    "max_topic_length": 128,
+    "forbidden_topic_chars": [
+      "+",
+      "#",
+      "\u0000"
+    ],
+    "max_payload_bytes": 1024,
+    "payload_encoding": "utf-8",
+    "qos": 0,
+    "retain": false,
+    "description": "Pole „dowolna wiadomość” w panelu: tylko w przestrzeni iot/, bez symboli wieloznacznych, bez retain."
+  },
+  "deviations": []
+}

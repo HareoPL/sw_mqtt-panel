@@ -4,10 +4,12 @@ Wpis przy każdej zmianie kodu produkcyjnego (bramka pre-commit). Najnowsze na g
 i wersja. Pisane dla czytelnika, który nie widział kodu: co zmieniło się w **zachowaniu** i dlaczego.
 Kategorie: Dodano / Zmieniono / Naprawiono / Usunięto. Każdy punkt z ticketem.
 
-## <komponent> X.Y.Z — 2026-12-14
-
-### Naprawiono
-- Opis zmiany zachowania widzianej z zewnątrz; przyczyna w jednym zdaniu. (`MQP-NNN`)
+## mqtt-panel 0.1.0 — 2026-12-14
 
 ### Dodano
-- …
+- Maszynowy kontrakt tematów MQTT `contracts/topics.json` (1.0.0) ze schematem `contracts/topics.schema.json` dla panelu, symulatora urządzenia i przyszłego firmware (D-05). (MQP-002)
+- Test kontraktowy `tests/contract/test_topics_contract.py` sprawdzający schemat, spójność tematów, reguły Last Will, zgodność identyfikatora urządzenia z ACL `iot/%u/#`, pokrycie przez subskrypcję panelu oraz ograniczenia `free_publish`. (MQP-002)
+- Plik `VERSION` z wersją początkową `0.1.0` oraz zaktualizowaną dokumentację `contracts/README.md` i `tests/README.md`. (MQP-002)
+
+### Usunięto
+- Przykład starter-kitu (`contracts/example-fields.json`, `contracts/example-fields.schema.json`, `contracts/example/`, `tests/contract/test_example_fields_parity.py`). (MQP-002)

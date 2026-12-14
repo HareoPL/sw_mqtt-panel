@@ -8,13 +8,12 @@ Zasada rozstrzygająca: czyta go bramka, test albo build → `contracts/`; czyta
 
 ## Kontrakty
 
-| Plik | Co opisuje | Kto czyta (test parzystości) |
+| Plik | Co opisuje | Kto czyta (test) |
 |---|---|---|
-| `example-fields.json` (**PRZYKŁAD** — usuń po zbudowaniu własnych) | pola dzielone przez producenta C (`example/producer.h`) i konsumenta Python (`example/consumer.py`): id, jednostka na łączu, skala, rozmiar, atrybut; jedno zarejestrowane odstępstwo | `tests/contract/test_example_fields_parity.py` — regex po nagłówku C + import modułu Python; każde odstępstwo musi odpowiadać realnemu rozjazdowi |
-| <!-- WYPEŁNIJ: <granica>.json --> | <!-- np. identyfikatory pól: nazwa, jednostka, skala, rozmiar, producent, konsument --> | <!-- testy czytające kod każdej strony --> |
+| `topics.json` | tematy, ładunki, QoS, `retain`, Last Will i ograniczenia dowolnej publikacji między panelem, symulatorem urządzenia i przyszłym firmware (D-05) | `tests/contract/test_topics_contract.py` — walidacja schematu i spójności kontraktu; testy parzystości z kodem panelu i symulatora dojdą w `MQP-003` i `MQP-004` |
 
 Każdy kontrakt ma schemat (`<nazwa>.schema.json`), pola `version` i `updated` oraz sekcję `deviations`
-(wpis = znany rozjazd z ticketem `{{KLUCZ}}-NNN`). Zmiana niekompatybilna podnosi wersję główną.
+(wpis = znany rozjazd z ticketem `MQP-NNN`). Zmiana niekompatybilna podnosi wersję główną.
 
 ## Reguła parzystości
 
