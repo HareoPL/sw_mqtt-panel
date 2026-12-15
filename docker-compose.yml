@@ -1,0 +1,52 @@
+name: mqtt-panel
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  restart: unless-stopped
+
+services:
+  panel:
+    <<: *hardening
+    build:
+      context: .
+      dockerfile: panel/Dockerfile
+    ports:
+      - "127.0.0.1:${PANEL_PORT:-8000}:8000"
+    environment:
+      DEVICE_ID: "${DEVICE_ID:-sim-01}"
+      MQTT_HOST: "${MQTT_HOST:?Ustaw MQTT_HOST w pliku .env}"
+      MQTT_PORT: "${MQTT_PORT:-1883}"
+      MQTT_USERNAME: "${MQTT_USERNAME:-panel}"
+      MQTT_PASSWORD: "${MQTT_PASSWORD:?Ustaw MQTT_PASSWORD w pliku .env}"
+
+  sim-device:
+    <<: *hardening
+    build:
+      context: .
+      dockerfile: sim_device/Dockerfile
+    environment:
+      DEVICE_ID: "${DEVICE_ID:-sim-01}"
+      MQTT_HOST: "${MQTT_HOST:?Ustaw MQTT_HOST w pliku .env}"
+      MQTT_PORT: "${MQTT_PORT:-1883}"
+      MQTT_PASSWORD: "${SIM_MQTT_PASSWORD:?Ustaw SIM_MQTT_PASSWORD w pliku .env}"
+
+  broker:
+    <<: *hardening
+    profiles: [dev]
+    build:
+      context: .
+      dockerfile: docker/broker/Dockerfile
+    user: "1883:1883"
+    tmpfs:
+      - /run/broker:uid=1883,gid=1883,mode=0700
+      - /tmp:uid=1883,gid=1883,mode=0700
+    environment:
+      DEVICE_ID: "${DEVICE_ID:-sim-01}"
+      MQTT_USERNAME: "${MQTT_USERNAME:-panel}"
+      MQTT_PASSWORD: "${MQTT_PASSWORD:?Ustaw MQTT_PASSWORD w pliku .env}"
+      SIM_MQTT_PASSWORD: "${SIM_MQTT_PASSWORD:?Ustaw SIM_MQTT_PASSWORD w pliku .env}"
+      # Pusta wartość domyślna (D6): Compose sprawdza :? także bez profilu dev,
+      # a brak hasła administratora odrzuca dopiero entrypoint brokera (kod 2).
+      MQTT_ADMIN_PASSWORD: "${MQTT_ADMIN_PASSWORD:-}"

@@ -4,6 +4,16 @@ Wpis przy każdej zmianie kodu produkcyjnego (bramka pre-commit). Najnowsze na g
 i wersja. Pisane dla czytelnika, który nie widział kodu: co zmieniło się w **zachowaniu** i dlaczego.
 Kategorie: Dodano / Zmieniono / Naprawiono / Usunięto. Każdy punkt z ticketem.
 
+## mqtt-panel 0.5.0 — 2026-12-15
+
+### Dodano
+- Obrazy Dockera `panel/Dockerfile` i `sim_device/Dockerfile` (przypięty digest `python:3.12-slim-bookworm`, użytkownik `10001:10001`, jawne `COPY` bez `COPY . .`, `PANEL_HOST=0.0.0.0` i `HEALTHCHECK` z `urllib` w panelu) oraz broker deweloperski `docker/broker/` (`eclipse-mosquitto:2.1.4-alpine` z digestem, `allow_anonymous false`, `persistence false`, `entrypoint.sh` walidujący nazwy kont i generujący `/run/broker/passwd` oraz `/run/broker/acl`). (MQP-006)
+- Pliki uruchomieniowe `docker-compose.yml` (`name: mqtt-panel`, blok `x-hardening` dla `panel`, `sim-device` i profil `dev` dla `broker`, port panelu wyłącznie na `127.0.0.1`), `env.example` (z wypełniaczami haseł `zmien-haslo-…`), `.dockerignore` oraz główna dokumentacja `README.md` (`D-04`, `D-06`, `D-07`, ryzyko `R1`). (MQP-006)
+- Testy kontraktowe plików wdrożeniowych `tests/contract/test_deploy_files.py` (`pr-safe`, bez sieci i bez PyYAML) oraz przebieg odbiorczy `tests/external/live_local.py` (`tests/external/_live_compose.py`, `tests/external/README.md`) zapisujący surowy dowód z sumą SHA-256 w `tests/external/evidence/`. (MQP-006)
+
+### Zmieniono
+- Bramki w `scripts/hooks/gates.conf`: `TEST@@kontrakty` objęło pliki wdrożeniowe, a `VERSION@@mqtt-panel` objęło `panel/Dockerfile`, `sim_device/Dockerfile` i `docker-compose.yml` (`DZ-04`); zaktualizowano opis `live-local` w `tests/README.md`. (MQP-006)
+
 ## mqtt-panel 0.4.0 — 2026-12-15
 
 ### Dodano

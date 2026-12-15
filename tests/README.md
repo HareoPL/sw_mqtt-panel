@@ -14,7 +14,7 @@ spinają kilka komponentów albo wymagają środowiska:
 - Komplet `pr-safe`: `sh docker/run-tests.sh` (kontener z przypiętymi wersjami — ten sam przebieg u autora,
   recenzenta i w CI).
 - Komendy lokalne `pr-safe`: `make test-pr-safe`, `sh scripts/test-panel.sh` (pierwszy przebieg pobiera przypięte zależności do pamięci podręcznej poza repozytorium) oraz `python3 -m pytest tests/contract -q`. Skrypt `sh scripts/test-panel.sh` wymaga lokalnie Node 18 albo uruchomienia przez `sh docker/run-tests.sh`.
-- Tryby `live-local` (`docker compose --profile dev up` z dowodem w `tests/external/`) i `live-host` (na serwerze przez VPN) opisuje `docs/PROJECT_PROFILE.md` (sekcja D), a wdroży `MQP-006`.
+- Tryb `live-local`: `python3 tests/external/live_local.py` (uruchamia `docker compose --profile dev up` w izolowanym projekcie, weryfikuje 9 kroków scenariusza i zapisuje dowód z sumą SHA-256 w `tests/external/evidence/`; szczegóły w `tests/external/README.md`). Tryb `live-host` (na serwerze przez VPN po `INF-012`) opisuje `docs/PROJECT_PROFILE.md` (sekcja D).
 
 Zasady pisania testów: `.claude/rules/tests.md` (jeden plik na moduł, wyrocznia niezależna, zero pominięć bez
 ticketu, kontrola mutacyjna, determinizm, dowód testu zewnętrznego).
