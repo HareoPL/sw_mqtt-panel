@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel MQTT</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Panel MQTT</h1>
+    <p id="connection-status" class="connection-banner" role="status" aria-live="polite" data-state="connecting">Łączenie z panelem…</p>
+  </header>
+
+  <main class="page-main">
+    <section class="card">
+      <h2>Urządzenie <span id="device-id" class="device-id"></span></h2>
+      <dl class="state-grid">
+        <div class="state-row">
+          <dt>Obecność</dt>
+          <dd id="device-status" class="badge" data-value="unknown">nieznany</dd>
+        </div>
+        <div class="state-row">
+          <dt>Dioda</dt>
+          <dd id="led-state" class="badge" data-value="unknown">nieznany</dd>
+        </div>
+      </dl>
+      <div class="button-row">
+        <button id="led-on-btn" type="button" class="btn btn-primary" disabled>Włącz</button>
+        <button id="led-off-btn" type="button" class="btn btn-secondary" disabled>Wyłącz</button>
+      </div>
+      <p id="led-feedback" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Dowolna wiadomość</h2>
+      <form id="publish-form" class="publish-form" novalidate>
+        <div class="field">
+          <label for="publish-topic">Temat</label>
+          <input id="publish-topic" type="text" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="field">
+          <label for="publish-payload">Treść</label>
+          <textarea id="publish-payload" rows="3"></textarea>
+        </div>
+        <div class="button-row">
+          <button id="publish-submit-btn" type="submit" class="btn btn-primary" disabled>Wyślij</button>
+        </div>
+      </form>
+      <p id="publish-feedback" class="feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <h2>Dziennik wiadomości</h2>
+      <ul id="journal-list" class="journal-list" aria-live="off"></ul>
+    </section>
+  </main>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>

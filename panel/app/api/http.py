@@ -6,12 +6,13 @@ from collections.abc import AsyncIterator, Callable
 from contextlib import AbstractAsyncContextManager
 from pathlib import Path
 
-from fastapi import FastAPI, Request
+from fastapi import FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from fastapi.sse import EventSourceResponse, ServerSentEvent
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict
+from starlette.types import Scope
 
 from panel.app.adapters.event_hub import EventHub
 from panel.app.domain.panel import (
@@ -25,7 +26,26 @@ HTTP_ACCEPTED = 202
 HTTP_UNPROCESSABLE_ENTITY = 422
 HTTP_SERVICE_UNAVAILABLE = 503
 
+STATIC_CACHE_CONTROL = "no-cache"
+STATIC_CSP = (
+    "default-src 'self'; "
+    "img-src 'self' data:; "
+    "base-uri 'none'; "
+    "form-action 'none'; "
+    "frame-ancestors 'none'"
+)
+
 LifespanFactory = Callable[[FastAPI], AbstractAsyncContextManager[None]]
+
+
+class _PanelStaticFiles(StaticFiles):
+    """Serwuje pliki strony z wyłączonym użyciem z pamięci bez walidacji oraz nagłówkiem CSP."""
+
+    async def get_response(self, path: str, scope: Scope) -> Response:
+        response = await super().get_response(path, scope)
+        response.headers["Cache-Control"] = STATIC_CACHE_CONTROL
+        response.headers["Content-Security-Policy"] = STATIC_CSP
+        return response
 
 
 class LedCommandRequest(BaseModel):
@@ -157,5 +177,5 @@ def create_app(
     _register_exception_handlers(app)
     _register_routes(app, panel, event_hub)
     if static_dir is not None and static_dir.is_dir():
-        app.mount("/", StaticFiles(directory=str(static_dir), html=True), name="static")
+        app.mount("/", _PanelStaticFiles(directory=str(static_dir), html=True), name="static")
     return app

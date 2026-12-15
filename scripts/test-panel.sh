@@ -9,6 +9,13 @@ SCRIPT_DIR="$(dirname "$0")"
 REPO_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 cd "${REPO_ROOT}"
 
+if ! command -v node >/dev/null 2>&1; then
+  printf 'test-panel.sh: brak Node.js (wymagany Node 18); uruchom testy przez: sh docker/run-tests.sh\n' >&2
+  exit 1
+fi
+
+node --test panel/tests/*.test.js
+
 REQ_FILE="${REPO_ROOT}/docker/test-requirements.txt"
 if [ ! -f "${REQ_FILE}" ]; then
   printf 'test-panel.sh: brak pliku wymagań %s\n' "${REQ_FILE}" >&2
