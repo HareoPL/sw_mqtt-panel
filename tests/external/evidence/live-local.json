@@ -1,0 +1,364 @@
+{
+  "result": "PASS",
+  "date_utc": "2026-12-15T18:47:08Z",
+  "project": "mqtt-panel-live-8ee4a47a",
+  "versions": {
+    "VERSION": "0.5.0",
+    "git_head": "3a53b4a123241c250aaf4f71c2508930529d7386",
+    "git_dirty": false,
+    "docker_version": "29.10.1",
+    "compose_version": "5.8.0",
+    "image_ids": {
+      "panel": "sha256:a862dd2541e4374d6e47bdf96ed63f8ef93aa317b2664c7ecb76cc5e368dd5d1",
+      "sim-device": "sha256:6ff2b4a748cbce783fca1856c480d2d180d269db242a6fc1f8cf68782b71ca5a",
+      "broker": "sha256:0de455ac4ca157100c04e8427da66b77dd08114b0b5a22f9e0797465d6596beb"
+    }
+  },
+  "steps": [
+    {
+      "id": 1,
+      "name": "initial_state",
+      "ok": true,
+      "observation": {
+        "snapshot": {
+          "device_id": "sim-01",
+          "broker_connected": true,
+          "status": "online",
+          "led_state": "OFF"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "led_on",
+      "ok": true,
+      "observation": {
+        "http_status": 202,
+        "sse_state": {
+          "device_id": "sim-01",
+          "broker_connected": true,
+          "status": "online",
+          "led_state": "ON"
+        },
+        "sim_log_match": "sim-device-1  | 2026-12-15 18:46:56,280 INFO sim_device.domain.device: Zmiana stanu LED: OFF -> ON"
+      }
+    },
+    {
+      "id": 3,
+      "name": "free_publish_non_ascii",
+      "ok": true,
+      "observation": {
+        "http_status": 202,
+        "sse_message": {
+          "topic": "iot/live-local/x",
+          "payload": "żółć-test-π",
+          "truncated": false,
+          "retain": false,
+          "received_at": "2026-12-15T18:46:57.205911Z"
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "broker_restart_recovery",
+      "ok": true,
+      "observation": {
+        "disconnected_state": {
+          "device_id": "sim-01",
+          "broker_connected": false,
+          "status": null,
+          "led_state": null
+        },
+        "recovered_state": {
+          "device_id": "sim-01",
+          "broker_connected": true,
+          "status": "online",
+          "led_state": "ON"
+        }
+      }
+    },
+    {
+      "id": 5,
+      "name": "broker_stop_503_and_no_late_off",
+      "ok": true,
+      "observation": {
+        "disconnected_state": {
+          "device_id": "sim-01",
+          "broker_connected": false,
+          "status": null,
+          "led_state": null
+        },
+        "http_status_while_stopped": 503,
+        "recovered_state": {
+          "device_id": "sim-01",
+          "broker_connected": true,
+          "status": "online",
+          "led_state": "ON"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "name": "broker_acl_and_bad_password",
+      "ok": true,
+      "observation": {
+        "pub_inny_rc": 0,
+        "pub_own_rc": 0,
+        "admin_observed": [
+          "iot/live-local/barrier ready",
+          "iot/sim-01/x allowed-by-acl",
+          "iot/live-local/barrier done"
+        ],
+        "bad_password_rc": 5
+      }
+    },
+    {
+      "id": 7,
+      "name": "hardening_health_network_port",
+      "ok": true,
+      "observation": {
+        "uid": 10001,
+        "gid": 10001,
+        "write_app_errno": 30,
+        "health": "healthy",
+        "neighbor_http_status": 200,
+        "published_port": "127.0.0.1:33881"
+      }
+    },
+    {
+      "id": 8,
+      "name": "graceful_stop_panel",
+      "ok": true,
+      "observation": {
+        "stop_elapsed_s": 0.478,
+        "exit_code": 0,
+        "traceback_found": false
+      }
+    },
+    {
+      "id": 9,
+      "name": "cleanup_verification",
+      "ok": true,
+      "observation": {
+        "containers": [],
+        "networks": [],
+        "volumes": [],
+        "images": []
+      }
+    }
+  ],
+  "http_codes": {
+    "post_led_on": 202,
+    "post_publish": 202,
+    "post_led_off_disconnected": 503,
+    "sim_device_get_panel_root": 200
+  },
+  "raw_sse_events": [
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": "online",
+        "led_state": "OFF"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "topic": "iot/sim-01/led/set",
+        "payload": "ON",
+        "truncated": false,
+        "retain": false,
+        "received_at": "2026-12-15T18:46:56.281015Z"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "topic": "iot/sim-01/led/state",
+        "payload": "ON",
+        "truncated": false,
+        "retain": false,
+        "received_at": "2026-12-15T18:46:56.282525Z"
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": "online",
+        "led_state": "ON"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "topic": "iot/live-local/x",
+        "payload": "żółć-test-π",
+        "truncated": false,
+        "retain": false,
+        "received_at": "2026-12-15T18:46:57.205911Z"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "topic": "iot/sim-01/status",
+        "payload": "offline",
+        "truncated": false,
+        "retain": false,
+        "received_at": "2026-12-15T18:46:57.380681Z"
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": "offline",
+        "led_state": "ON"
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": false,
+        "status": null,
+        "led_state": null
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": null,
+        "led_state": null
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "topic": "iot/sim-01/status",
+        "payload": "online",
+        "truncated": false,
+        "retain": true,
+        "received_at": "2026-12-15T18:46:58.461900Z"
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": "online",
+        "led_state": null
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "topic": "iot/sim-01/led/state",
+        "payload": "ON",
+        "truncated": false,
+        "retain": true,
+        "received_at": "2026-12-15T18:46:58.463183Z"
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": "online",
+        "led_state": "ON"
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "topic": "iot/sim-01/status",
+        "payload": "offline",
+        "truncated": false,
+        "retain": false,
+        "received_at": "2026-12-15T18:46:58.620894Z"
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": "offline",
+        "led_state": "ON"
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": false,
+        "status": null,
+        "led_state": null
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": null,
+        "led_state": null
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "topic": "iot/sim-01/status",
+        "payload": "online",
+        "truncated": false,
+        "retain": false,
+        "received_at": "2026-12-15T18:47:01.728781Z"
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": "online",
+        "led_state": null
+      }
+    },
+    {
+      "event": "message",
+      "data": {
+        "topic": "iot/sim-01/led/state",
+        "payload": "ON",
+        "truncated": false,
+        "retain": false,
+        "received_at": "2026-12-15T18:47:01.729073Z"
+      }
+    },
+    {
+      "event": "state",
+      "data": {
+        "device_id": "sim-01",
+        "broker_connected": true,
+        "status": "online",
+        "led_state": "ON"
+      }
+    }
+  ],
+  "sim_device_logs": [
+    "sim-device-1  | 2026-12-15 18:46:51,814 INFO sim_device.adapters.paho_client: Połączono z brokerem MQTT jako sim-01",
+    "sim-device-1  | 2026-12-15 18:46:56,280 INFO sim_device.domain.device: Zmiana stanu LED: OFF -> ON",
+    "sim-device-1  | 2026-12-15 18:46:57,379 WARNING sim_device.adapters.paho_client: Rozłączono z brokerem MQTT: Unspecified error",
+    "sim-device-1  | 2026-12-15 18:46:58,400 INFO sim_device.adapters.paho_client: Połączono z brokerem MQTT jako sim-01",
+    "sim-device-1  | 2026-12-15 18:46:58,621 WARNING sim_device.adapters.paho_client: Rozłączono z brokerem MQTT: Unspecified error",
+    "sim-device-1  | 2026-12-15 18:47:01,686 INFO sim_device.adapters.paho_client: Połączono z brokerem MQTT jako sim-01"
+  ]
+}
