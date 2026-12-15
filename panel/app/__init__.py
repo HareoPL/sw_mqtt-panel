@@ -1,0 +1,1 @@
+"""Backend panelu testowego MQTT."""

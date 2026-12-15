@@ -1,0 +1,1 @@
+"""Adaptery infrastruktury backendu panelu."""

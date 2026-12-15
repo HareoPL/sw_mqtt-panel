@@ -2,10 +2,11 @@
 description: Reguły pisania testów mqtt-panel — jeden plik na moduł, wyrocznie niezależne, zero pominięć, kontrola mutacyjna, tryby, dowody testów zewnętrznych
 paths:
   - "tests/**"
-  
+  - "panel/tests/**"
+  - "sim_device/tests/**"
 metadata:
-  version: "1.1.0"
-  last-reviewed: 2026-12-14
+  version: "1.1.1"
+  last-reviewed: 2026-12-15
 ---
 
 # Testy — reguły

@@ -4,6 +4,15 @@ Wpis przy każdej zmianie kodu produkcyjnego (bramka pre-commit). Najnowsze na g
 i wersja. Pisane dla czytelnika, który nie widział kodu: co zmieniło się w **zachowaniu** i dlaczego.
 Kategorie: Dodano / Zmieniono / Naprawiono / Usunięto. Każdy punkt z ticketem.
 
+## mqtt-panel 0.3.0 — 2026-12-15
+
+### Dodano
+- Backend panelu `panel/app/` (`python -m panel.app`) w architekturze warstw (`ports`, `domain`, `adapters`, `api`): jedno połączenie z brokerem MQTT (`paho-mqtt==2.2.0`), API HTTP (`POST /api/led`, `POST /api/publish`, `GET /api/events` przez `fastapi.sse`) oraz warunkowe serwowanie `panel/static/`, czytające tematy, ładunki, QoS, `retain` i limity wyłącznie z `contracts/topics.json` (`D-03`, `D-05`, `D-06`). (MQP-004)
+- Przypięte listy zależności `panel/requirements.txt` i `docker/test-requirements.txt`, skrypt uruchamiający `scripts/test-panel.sh` z pamięcią podręczną poza repozytorium, dokumentacja `panel/README.md` oraz zestaw 118 testów `pr-safe` (`panel/tests/`) bez sieci i bez `sleep`. (MQP-004)
+
+### Zmieniono
+- Obraz testowy `docker/test.Dockerfile` (instalacja z `docker/test-requirements.txt`), `Makefile` (cel `test-panel` w `test-pr-safe`), bramki `scripts/hooks/gates.conf` (`TEST@@panel`, `VERSION@@mqtt-panel` dla `DZ-02`, `FORBID@@sleep-w-testach`), regułę `.claude/rules/tests.md` (`1.1.1`, `DZ-01`) oraz opisy w `tests/README.md` i `contracts/README.md`. (MQP-004)
+
 ## mqtt-panel 0.2.0 — 2026-12-14
 
 ### Dodano

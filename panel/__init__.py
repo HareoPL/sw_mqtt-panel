@@ -1,0 +1,1 @@
+"""Pakiet panelu testowego MQTT."""
